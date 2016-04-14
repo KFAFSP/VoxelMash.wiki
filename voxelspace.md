@@ -168,6 +168,14 @@ zc >> (lc - lp) = zp
 
 This implies: (0, ...) is the parent of everything, and (8, ...) is never a parent.
 
+Implemented as:
+
+```csharp
+ChunkSpaceCoords cscParent, cscChild = ...;
+cscParent.IsParentOf(cscChild);
+cscChild.Parent == cscParent;
+```
+
 #### Child enumeration
 
 Assuming that (lr, xr|yr|zr) is the root of an octree, there is a set of children with a direct path to the root. That set {(lc, xc|yc|zc)} can be enumerated as follows:
@@ -178,10 +186,26 @@ children(...) = UNION {root.stepDown(i)} over each i from 0 to 7
                 UNION children(root.StepDown(i)) over each i from 0 to 7
 ```
 
+Implemented as:
+
+```csharp
+ChunkSpaceCoords cscCoords = ...;
+ChunkSpaceCoords[] aChildren= cscCoords.GetChildren(ChunkSpaceLevel.Level6).ToArray();
+```
+
 #### Root path
 
 Any address volume (l, x|y|z) can be uniquely identified by it's path in the tree starting from the root node (0, 0|0|0). This path can be obtained by iterating over all the bits in the triple as follows:
 
 ```
-path = CONCAT ((x >> i) & 0x01) | ((y >> i) & 0x01) << 1 | ((z >> i) & 0x01) << 2 over each i from l to 0
+path = CONCAT ((x >> i) & 0x01)
+              | ((y >> i) & 0x01) << 1
+              | ((z >> i) & 0x01) << 2 over each i from l to 0
+```
+
+Implemented as:
+
+```csharp
+ChunkSpaceCoords cscCoords = ...;
+byte[] aPath = cscCoords.RootPath.ToArray();
 ```

@@ -64,9 +64,9 @@ assuming (l1 >= l2)
 
 new_l = max(l1, l2)
 
-new_x = x1 << (l2 - l1) + x2
-new_y = y1 << (l2 - l1) + y2
-new_z = z1 << (l2 - l1) + z2
+new_x = x2 << (l1 - l2) + x1
+new_y = y2 << (l1 - l2) + y1
+new_z = z2 << (l1 - l2) + z1
 ```
 
 #### Step-Up

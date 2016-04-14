@@ -15,6 +15,10 @@ The voxel space is divided into chunks of size 16x16x16 Blocks, with each chunk 
 
 The coordinate representation accounts for the level, that is the size of the addressed volume, by adding another 4 bits to the coordinate triple. The levels are enumerated from largest (Chunk) to smallest (Voxel), with each new level halving each dimension of the addressed volume. This results in a total of 9 Levels, labelled from 0 trough 8.
 
+As for the coordinate triple: only the indices on the current level are stored, meaning that any triple may have precision up to the current level. Therefore, each dimension must be rounded or clamped. The clamping mask for a coordinate triple (l, x|y|z) is calculated as follows:
+
+`clamp = 0xFF >> (8 - l)`
+
 When serializing a coordinate triple with Level <= 4 (Block), the following format is to be used:
 
 `0lll zzzz yyyy xxxx` (2 Bytes)

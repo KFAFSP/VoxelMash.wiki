@@ -151,3 +151,17 @@ ChunkSpaceCoords cscResult = cscCoords.StepDown(new {0x00, 0x04, 0x07, 0x02}); /
 ### Tree operations
 
 Since each chunk space address volume represents a node of the chunk octree, tree traversal operations can be performed them. This includes the step-down and step-up operations, aswell as parent-child relation operations.
+
+#### Parent-Child-relation
+
+An address volume is the parent of another address volume if the level of the child is higher, and the child has a direct path to the parent. This can also be expressed as the child address being prefixed by the parent. Assuming (lp, xp|yp|zp) is the parent and (lc, xc|yc|zc) the child, the relation is valid under the following condition:
+
+```
+lp < lc
+AND
+xc >> (lc - lp) = xp
+AND
+yc >> (lc - lp) = yp
+AND
+zc >> (lc - lp) = zp
+```

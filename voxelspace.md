@@ -114,3 +114,7 @@ defining (ci = (8, pi & 0x01|pi & 0x02|pi & 0x04))
 
 new = (l, x|y|z) + SUM (ci) over each i from 1 to n
 ```
+
+### Tree operations
+
+Since each chunk space address volume represents a node of the chunk octree, tree traversal operations can be performed them. This includes the step-down and step-up operations, aswell as parent-child relation operations.

@@ -95,8 +95,8 @@ assuming (0 <= pi <= 7)
 
 new_l = l + n
 new_x = OR (x << 1 | (pi & 0x01)) over each i from 1 to n
-new_y = OR (y << 1 | (pi & 0x02)) over each i from 1 to n
-new_z = OR (z << 1 | (pi & 0x04)) over each i from 1 to n
+new_y = OR (y << 1 | (pi & 0x02) >> 1) over each i from 1 to n
+new_z = OR (z << 1 | (pi & 0x04) >> 2) over each i from 1 to n
 ```
 
 Alternatively, the step down can be expressed as a sum:

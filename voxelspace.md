@@ -40,3 +40,45 @@ Level = 3 (Block Group, size 2x2x2), X = 4, Y = 2, Z = 3
 0110 0000 1100 0001 0000 0100
 0000 0011 0000 0011 0000 0010 0000 0100
 ```
+
+### Math
+
+The following operations can be performed on coordinates:
+
+* (whole) Addition
+* (limited) Subtraction
+
+* Rounding (Step-Up)
+* ("fractional") Addition (Step-Down)
+
+The step-up operation returns the enclosing address volume (or any higher volume), while the step-down operation returns an enclos_ed_ address volume (or any lower volume), with respect to the octree.
+
+#### Step-Up
+
+Assume (l, x, y, z) are the coordinates of an address volume. The n-th step-up volume is computed as follows:
+
+```
+assuming (n >= 0)
+
+new_l = max(0, l - n)
+new_x = x >> n
+new_y = y >> n
+new_z = z >> n
+```
+
+#### Step-Down
+
+In order to step down, the decisions that select the subvolume, called the path, must be provided. Each addressed volume is subdivided into 2 smaller subvolumes along each axis, therefore 8 possible decisions exist each step.
+
+Assume (l, x, y, z) are the coordinates of an address volume. The n-th step-down volume with the path (p1, p2, ..., pn) is computed as follows:
+
+```
+assuming (n >= 0)
+assuming (l + n <= 8)
+assuming (0 <= p <= 7)
+
+new_l = l + n
+new_x = OR (x << 1 | (pi & 0x01)) over each i from 1 to n
+new_y = OR (y << 1 | (pi & 0x02)) over each i from 1 to n
+new_z = OR (z << 1 | (pi & 0x04)) over each i from 1 to n
+```

@@ -19,6 +19,14 @@ As for the coordinate triple: only the indices on the current level are stored, 
 
 `clamp = 0xFF >> (8 - l)`
 
+### Serialization
+
+Coordinate triples can be formatted as strings or byte sequences. Depending on the usage case, optimizations in address length should be made. The byte serialization formats account for that by shrinking the length in case of larger address volumes.
+
+The canonic string format for chunk space coordinates is as follows:
+
+`(l, x|y|z)`
+
 When serializing a coordinate triple with Level <= 4 (Block), the following format is to be used:
 
 `0lll zzzz yyyy xxxx` (2 Bytes)
@@ -33,20 +41,17 @@ In the remaining worst-case, where the Level = 8 (Voxel), the following format i
 
 This accounts for the normal use case, where singular voxels are more unlikely than groups, and the standard fill inside a chunk consists solely of blocks, most of which will even likely be grouped into larger volumes.
 
-The canonic string format for chunk space coordinates is as follows:
-
-`(l, x|y|z)`
-
-### Examples
+#### Examples
 
 The following definitions are equal:
 
 ```
 Level = 3 (Block Group, size 2x2x2), X = 4, Y = 2, Z = 3
 
-0011 0011 0010 0100
-0110 0000 1100 0001 0000 0100
-0000 0011 0000 0011 0000 0010 0000 0100
+(3, 4|2|3)
+{0011 0011 0010 0100}
+{0110 0000 1100 0001 0000 0100}
+{0000 0011 0000 0011 0000 0010 0000 0100}
 ```
 
 ### Math

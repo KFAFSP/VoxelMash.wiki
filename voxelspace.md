@@ -53,7 +53,7 @@ The following operations can be performed on coordinates:
 * Rounding (Step-Up)
 * ("fractional") Addition (Step-Down)
 
-The step-up operation returns the enclosing address volume (or any higher volume), while the step-down operation returns an enclos_ed_ address volume (or any lower volume), with respect to the octree.
+The step-up operation returns the enclosing address volume (or any higher volume), while the step-down operation returns an enclosed address volume (or any lower volume), with respect to the octree.
 
 #### Addition
 

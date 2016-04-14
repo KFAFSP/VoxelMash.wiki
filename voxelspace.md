@@ -165,3 +165,15 @@ yc >> (lc - lp) = yp
 AND
 zc >> (lc - lp) = zp
 ```
+
+This implies: (0, ...) is the parent of everything, and (8, ...) is never a parent.
+
+#### Child enumeration
+
+Assuming that (lr, xr|yr|zr) is the root of an octree, there is a set of children with a direct path to the root. That set {(lc, xc|yc|zc)} can be enumerated as follows:
+
+```
+children(lr = 0) = {} (empty set)
+children(...) = UNION {root.stepDown(i)} over each i from 0 to 7
+                UNION children(root.StepDown(i)) over each i from 0 to 7
+```

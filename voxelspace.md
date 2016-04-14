@@ -177,3 +177,11 @@ children(lr = 0) = {} (empty set)
 children(...) = UNION {root.stepDown(i)} over each i from 0 to 7
                 UNION children(root.StepDown(i)) over each i from 0 to 7
 ```
+
+#### Root path
+
+Any address volume (l, x|y|z) can be uniquely identified by it's path in the tree starting from the root node (0, 0|0|0). This path can be obtained by iterating over all the bits in the triple as follows:
+
+```
+path = CONCAT ((x >> i) & 0x01) | ((y >> i) & 0x01) << 1 | ((z >> i) & 0x01) << 2 over each i from l to 0
+```

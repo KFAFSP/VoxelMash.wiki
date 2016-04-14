@@ -29,6 +29,10 @@ In the remaining worst-case, where the Level = 8 (Voxel), the following format i
 
 This accounts for the normal use case, where singular voxels are more unlikely than groups, and the standard fill inside a chunk consists solely of blocks, most of which will even likely be grouped into larger volumes.
 
+The canonic string format for chunk space coordinates is as follows:
+
+`(l, x|y|z)`
+
 ### Examples
 
 The following definitions are equal:
@@ -53,7 +57,7 @@ The step-up operation returns the enclosing address volume (or any higher volume
 
 #### Addition
 
-Assume (l1, x1, y1, z1) and (l2, x2, y2, z2) are the coordinates of two address volumes. The addition is computed as follows:
+Assume (l1, x1|y1|z1) and (l2, x2|y2|z2) are the coordinates of two address volumes. The addition is computed as follows:
 
 ```
 assuming (l1 >= l2)
@@ -67,7 +71,7 @@ new_z = z1 << (l2 - l1) | z2
 
 #### Step-Up
 
-Assume (l, x, y, z) are the coordinates of an address volume. The n-th step-up volume is computed as follows:
+Assume (l, x|y|z) are the coordinates of an address volume. The n-th step-up volume is computed as follows:
 
 ```
 assuming (n >= 0)
@@ -82,7 +86,7 @@ new_z = z >> n
 
 In order to step down, the decisions that select the subvolume, called the path, must be provided. Each addressed volume is subdivided into 2 smaller subvolumes along each axis, therefore 8 possible decisions exist each step.
 
-Assume (l, x, y, z) are the coordinates of an address volume. The n-th step-down volume with the path (p1, p2, ..., pn) is computed as follows:
+Assume (l, x|y|z) are the coordinates of an address volume. The n-th step-down volume with the path (p1, p2, ..., pn) is computed as follows:
 
 ```
 assuming (n >= 0)
@@ -102,7 +106,7 @@ assuming (n >= 0)
 assuming (l + n <= 8)
 assuming (0 <= pi <= 7)
 
-defining (ci = (l = 8, x = pi & 0x01, y = pi & 0x02, z = pi & 0x04))
+defining (ci = (8, pi & 0x01|pi & 0x02|pi & 0x04))
 
-new = (l, x, y, z) + SUM (ci) over each i from 1 to n
+new = (l, x|y|z) + SUM (ci) over each i from 1 to n
 ```

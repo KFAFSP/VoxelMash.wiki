@@ -19,6 +19,10 @@ As for the coordinate triple: only the indices on the current level are stored, 
 
 `clamp = 0xFF >> (8 - l)`
 
+### Ordering
+
+To speed up the lookup of coordinate volumes, coordinate volume addresses are totally ordered. The ordering is done by comparing the elements of the address 4-tuple in the order l-x-y-z, meaning that the bigger volumes precede the smaller volumes, and the individual cubes are ordered left-to-right, bottom-to-top, front-to-back in a standard cartesian coordinate system.
+
 ### Serialization
 
 Coordinate triples can be formatted as strings or byte sequences. Depending on the usage case, optimizations in address length should be made. The byte serialization formats account for that by shrinking the length in case of larger address volumes.

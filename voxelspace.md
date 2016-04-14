@@ -73,6 +73,14 @@ new_y = y2 << (l1 - l2) + y1
 new_z = z2 << (l1 - l2) + z1
 ```
 
+Implemented as:
+
+```csharp
+ChunkSpaceCoords cscLeft, cscRight = ...;
+ChunkSpaceCoords cscResult = ChunkSpaceCoords.Add(cscLeft, cscRight); // Static add method.
+ChunkSpaceCoords cscResult = cscLeft.Add(cscRight); // Instance add shortcut.
+```
+
 #### Step-Up
 
 Assume (l, x|y|z) are the coordinates of an address volume. The n-th step-up volume is computed as follows:
@@ -84,6 +92,14 @@ new_l = max(0, l - n)
 new_x = x >> n
 new_y = y >> n
 new_z = z >> n
+```
+
+Implemented as:
+
+```csharp
+ChunkSpaceCoords cscCoords = ...;
+ChunkSpaceCoords cscResult = ChunkSpaceCoords.StepUp(cscCoords, 4); // Static step-up method.
+ChunkSpaceCoords cscResult = cscCoords.StepUp(4); // Instance step-up shortcut.
 ```
 
 #### Step-Down
@@ -113,6 +129,14 @@ assuming (0 <= pi <= 7)
 defining (ci = (8, pi & 0x01|pi & 0x02|pi & 0x04))
 
 new = (l, x|y|z) + SUM (ci) over each i from 1 to n
+```
+
+Implemented as:
+
+```csharp
+ChunkSpaceCoords cscCoords = ...;
+ChunkSpaceCoords cscResult = ChunkSpaceCoords.StepDown(cscCoords, 0x01); // Static step-down method.
+ChunkSpaceCoords cscResult = cscCoords.StepDown(new {0x00, 0x04, 0x07, 0x02}); // Instance step-down shortcut (with enumerable path).
 ```
 
 ### Tree operations

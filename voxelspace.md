@@ -4,10 +4,11 @@
 
 The voxel space is the entire volume of occupied and unoccupied voxels inside a voxel grid. All tiles in the grid are mapped into the voxel space, thus fixing their geometry to any given point in time to a discrete voxel shape. The voxel space is generally sparsely or monotonously populated, and is therefore optimized as a voxel octree. This optimization allows for fast queries concerning voxel data in any given volume and reduces the chunks memory footprint.
 
+```
 1 Voxel = smallest volume unit
 1 Block = 16x16x16 Voxels
 1 Chunk = 16x16x16 Blocks
-
+```
 ## Coordinates
 
 The voxel space is divided into chunks of size 16x16x16 Blocks, with each chunk being it's own voxel octree. Therefore, the required address length to uniquely identify any voxel in a chunk is 8 bits (256 Voxels in each axis). However, in the normal use case the address length decreases to only 4 bits, assuming that only blocks are being stored.
@@ -32,10 +33,10 @@ This accounts for the normal use case, where singular voxels are more unlikely t
 
 The following definitions are equal:
 
-`
+```
 Level = 3 (Block Group, size 2x2x2), X = 4, Y = 2, Z = 3
 
 0011 0011 0010 0100
 0110 0000 1100 0001 0000 0100
 0000 0011 0000 0011 0000 0010 0000 0100
-`
+```

@@ -71,3 +71,11 @@ else if lg = 0
 else
 	result = get(coords.stepUp())
 ```
+
+### Set (basic)
+
+A material value is set by:
+1. Removing all leafs underneath the specified address volume.
+2. Expanding the tree to the specified address volume.
+3. Setting the specified address volume.
+4. Collapsing upward from the changed address volume.

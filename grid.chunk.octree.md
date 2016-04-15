@@ -44,9 +44,9 @@ The canonic string format for terminals is as follows:
 When serializing a terminal, the standard serialization rules for address volumes are used, suffixed by the material index. This results in the following possibilities:
 
 ```
-0lll zzzz yyyy xxxx mmmm mmmm (3 Bytes)
-lllz zzzz zzyy yyyy yxxx xxxx mmmm mmmm (4 Bytes)
-0000 llll zzzz zzzz yyyy yyyy xxxx xxxx mmmm mmmm (5 Bytes)
+0lll zzzz yyyy xxxx mmmm mmmm mmmm mmmm (4 Bytes)
+lllz zzzz zzyy yyyy yxxx xxxx mmmm mmmm mmmm mmmm (5 Bytes)
+0000 llll zzzz zzzz yyyy yyyy xxxx xxxx mmmm mmmm mmmm mmmm (6 Bytes)
 ```
 
 The same level-length relation applies as for chunk space coordinates.

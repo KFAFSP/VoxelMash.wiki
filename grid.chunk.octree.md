@@ -29,7 +29,7 @@ In order to allow further optimization, the following assumptions are made:
 * When setting, the specified terminal is to be assigned, and all upper level terminals should be collapsed.
 * The "0" value _always_ denotes an empty voxel.
 
-The size of the tree is directly proportional to the terminal count. The speed of set operations (namely the collapse step) and other enumerating operations (such as Serialization) also increases with decreasing terminal count.
+The memory footprint of the tree is directly proportional to the terminal count. The speed of set operations (namely the collapse step) and other enumerating operations (such as Serialization) also increases with decreasing terminal count.
 
 ## Terminals
 

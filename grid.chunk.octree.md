@@ -75,7 +75,41 @@ else
 ### Set (basic)
 
 A material value is set by:
+
 1. Removing all leafs underneath the specified address volume.
 2. Expanding the tree to the specified address volume.
 3. Setting the specified address volume.
 4. Collapsing upward from the changed address volume.
+
+### Expand (strict)
+
+A node is expanded by turning all leafs above into siblings of the specified node. Assuming where = (lw, xw|yw|zw) is the node that should be expanded to:
+
+```
+define (path = path [p1, p2, ..., pn] from root to where)
+
+for i from 1 to n - 1
+    if there is a terminal root.stepDown(path[1:i])
+        remove this terminal
+        set all children to its former value, except path[i+1]
+```
+
+### Collapse (strict)
+
+A node is collapsed by removing all leafs below it and setting itself, if this change would not modify the actual content of the tree (read: all children have the same value). Assuming where = (lw, xw|yw|zw) and value = the material to be collapsed to:
+
+```
+for each child of where
+    if there is no terminal child
+        if value is not 0 (EMPTY)
+            -> ABORT collapse operation
+        else if child has a set child
+            -> ABORT collapse operation
+    else if the value of child is not equal to value
+        -> ABORT collapse operation
+    mark child for deletion
+
+delete all marked children
+set where to value
+collapse parent of where with value
+```

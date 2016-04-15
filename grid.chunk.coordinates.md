@@ -91,8 +91,10 @@ Implemented as:
 
 ```csharp
 ChunkSpaceCoords cscLeft, cscRight = ...;
-ChunkSpaceCoords cscResult = ChunkSpaceCoords.Add(cscLeft, cscRight); // Static add method.
-ChunkSpaceCoords cscResult = cscLeft.Add(cscRight); // Instance add shortcut.
+// Add operator (pure).
+ChunkSpaceCoords cscResult = cscLeft + cscRight;
+// Instance add shortcut (impure).
+cscLeft.Add(cscRight);
 ```
 
 ### Step-Up
@@ -112,8 +114,10 @@ Implemented as:
 
 ```csharp
 ChunkSpaceCoords cscCoords = ...;
-ChunkSpaceCoords cscResult = ChunkSpaceCoords.StepUp(cscCoords, 4); // Static step-up method.
-ChunkSpaceCoords cscResult = cscCoords.StepUp(4); // Instance step-up shortcut.
+// Instance step-up shortcut (pure).
+ChunkSpaceCoords cscResult = cscCoords.GetParent();
+// Instance step-up shortcut (impure).
+cscCoords.StepUp(4);
 ```
 
 ### Step-Down
@@ -149,8 +153,12 @@ Implemented as:
 
 ```csharp
 ChunkSpaceCoords cscCoords = ...;
-ChunkSpaceCoords cscResult = ChunkSpaceCoords.StepDown(cscCoords, 0x01); // Static step-down method.
-ChunkSpaceCoords cscResult = cscCoords.StepDown(new {0x00, 0x04, 0x07, 0x02}); // Instance step-down shortcut (with enumerable path).
+// Instance step-down shortcut (with enumerable path, pure).
+ChunkSpaceCoords cscResult = cscCoords.GetChild(new {0x00, 0x04, 0x07, 0x02});
+// Add operator (pure).
+ChunkSpaceCoords cscResult = cscCoords + 0x01;
+// Instance step-down shortcut (impure).
+cscCoords.StepDown(0x01);
 ```
 
 ## Tree operations
@@ -195,7 +203,7 @@ Implemented as:
 
 ```csharp
 ChunkSpaceCoords cscCoords = ...;
-ChunkSpaceCoords[] aChildren= cscCoords.GetChildren(ChunkSpaceLevel.Level6).ToArray();
+ChunkSpaceCoords[] aChildren = cscCoords.GetChildren(ChunkSpaceLevel.Level6).ToArray();
 ```
 
 ### Root path
@@ -212,5 +220,5 @@ Implemented as:
 
 ```csharp
 ChunkSpaceCoords cscCoords = ...;
-byte[] aPath = cscCoords.RootPath.ToArray();
+byte[] aPath = cscCoords.GetRootPath().ToArray();
 ```

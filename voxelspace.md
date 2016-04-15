@@ -9,9 +9,10 @@ The voxel space is the entire volume of occupied and unoccupied voxels inside a 
 1 Block = 16x16x16 Voxels
 1 Chunk = 16x16x16 Blocks
 ```
+
 ## Coordinates
 
-The voxel space is divided into chunks of size 16x16x16 Blocks, with each chunk being it's own voxel octree. Therefore, the required address length to uniquely identify any voxel in a chunk is 8 bits (256 Voxels in each axis). However, in the normal use case the address length decreases to only 4 bits, assuming that only blocks are being stored.
+The voxel space is divided into chunks of size 16x16x16 Blocks, with each chunk being it's own voxel octree. Therefore, the required address length to uniquely identify any voxel in a chunk is 8 bits (256 voxels in each axis). However, in the normal use case the address length decreases to only 4 bits, assuming that only blocks are being stored.
 
 The coordinate representation accounts for the level, that is the size of the addressed volume, by adding another 4 bits to the coordinate triple. The levels are enumerated from largest (Chunk) to smallest (Voxel), with each new level halving each dimension of the addressed volume. This results in a total of 9 Levels, labelled from 0 trough 8.
 
@@ -21,7 +22,7 @@ As for the coordinate triple: only the indices on the current level are stored, 
 
 ### Ordering
 
-To speed up the lookup of coordinate volumes, coordinate volume addresses are totally ordered. The ordering is done by comparing the elements of the address 4-tuple in the order l-x-y-z, meaning that the bigger volumes precede the smaller volumes, and the individual cubes are ordered left-to-right, bottom-to-top, front-to-back in a standard cartesian coordinate system.
+To speed up the lookup of coordinate volumes, coordinate volume addresses are totally ordered. The ordering is done by comparing the elements of the address 4-tuple in the order l-x-y-z, meaning that the bigger volumes precede the smaller volumes, and the individual cubes are ordered left-to-right, bottom-to-top, front-to-back in a standard Cartesian coordinate system.
 
 ### Serialization
 
@@ -150,7 +151,7 @@ ChunkSpaceCoords cscResult = cscCoords.StepDown(new {0x00, 0x04, 0x07, 0x02}); /
 
 ### Tree operations
 
-Since each chunk space address volume represents a node of the chunk octree, tree traversal operations can be performed them. This includes the step-down and step-up operations, aswell as parent-child relation operations.
+Since each chunk space address volume represents a node of the chunk octree, tree traversal operations can be performed them. This includes the step-down and step-up operations, as well as parent-child relation operations.
 
 #### Parent-Child-relation
 

@@ -53,7 +53,7 @@ The same level-length relation applies as for chunk space coordinates.
 
 ## Operations
 
-Assuming the following octree, expressed as a set of ordered tuples:
+Assuming the following octree, expressed as a set of ordered pairs:
 
 `octree = {((l, x|y|z), mat)}`
 
